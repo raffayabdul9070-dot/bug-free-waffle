@@ -1,0 +1,73 @@
+.announcement-strip {
+  position: fixed;
+  top: 90px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 12px 20px;
+  overflow: hidden;
+  transition: background-color 0.8s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.announcement-content {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement-text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.announcement-text.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Adjust page content to account for strip */
+.home,
+.products-page,
+.about-page,
+.contact-page,
+.cart-page,
+.checkout-page,
+.track-order-page {
+  margin-top: 138px !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .announcement-strip {
+    padding: 10px 15px;
+  }
+
+  .announcement-text {
+    font-size: 13px;
+  }
+
+  .announcement-content {
+    height: 20px;
+  }
+
+  .home,
+  .products-page,
+  .about-page,
+  .contact-page,
+  .cart-page,
+  .checkout-page,
+  .track-order-page {
+    margin-top: 128px !important;
+  }
+}
